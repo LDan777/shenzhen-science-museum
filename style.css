@@ -175,3 +175,13 @@ main[data-stop="13"] #copy small span{white-space:nowrap}
 main[data-stop="21"] #copy{width:60%}
 main[data-stop="21"] #copy h1{font-size:clamp(26px,2.75vw,58px)}
 #copy h1{text-wrap:balance}
+
+.authors,.roles{display:flex;align-items:center;gap:1em;color:#ebf6ff;text-shadow:0 1px 5px #001325;font-weight:400;letter-spacing:.09em}
+.authors{margin-top:2.3vh;font-size:clamp(16px,1.4vw,28px)}
+.authors span{color:#a1e6ff}
+.roles{width:fit-content;margin:2.6vh auto 0;padding-top:1.7vh;border-top:1px solid #d4eeff68;font-size:clamp(14px,1.1vw,23px);letter-spacing:.04em;gap:2.6vw;transition:opacity .38s}
+.roles b{margin-right:.85em;color:#c1eeff;font-weight:600;font-size:1.12em;letter-spacing:.09em}
+.preclose .roles{opacity:0}
+main[data-stop="30"] #copy{bottom:5.5vh}
+main[data-stop="30"] #shade{background:linear-gradient(#00142699,transparent 23%,transparent 46%,#02101d8c 65%,#021320f5)}
+@media(max-width:900px){.roles,body:has(.unfold) .roles{flex-direction:column;align-items:start;gap:.5em;font-size:13px}.roles b{display:inline-block;width:4em;text-align:left}}

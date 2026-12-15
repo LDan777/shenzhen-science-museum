@@ -136,6 +136,8 @@ function frame(p){
  captionKey=step
  copy.className=step===0||step===30?'intro':''
  copy.innerHTML='<small><span></span></small><h1>'+title+'</h1><p>'+desc+'</p>'
+ if(step===0)copy.insertAdjacentHTML('beforeend','<div class="authors">许露丹<span>·</span>张岩</div>')
+ if(step===30)copy.insertAdjacentHTML('beforeend','<div class="roles"><div><b>许露丹</b>收集资料、汇报展示制作</div><div><b>张岩</b>收集资料、汇报演讲</div></div>')
  }
  const cue=step===30?sub:pathInfo(step)+(sub?'　 /　'+sub:'')
  const label=copy.querySelector('small span')
