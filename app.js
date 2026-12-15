@@ -132,7 +132,12 @@ function frame(p){
  if(p<.77)title=desc=''
  }
  if(p===1&&[21,22].includes(step)){title=tour[step][2];desc=tour[step][3];sub=pathInfo(step)}
- if(step===22&&p===1)sub='理论主张 · 参数化主义　　 /　　 工程方法 · 参数化设计'
+ if(step===0)sub='深圳科学技术馆建筑设计 Case Study　 /　从视觉奇观到公共场域'
+ else if(step!==30){
+ const detail=step===17||step===6||step===22&&p<1?'<br>'+sub:''
+ sub=pathInfo(step)+detail
+ }
+ if(step===30&&p<.54)sub='打开边界之后，关系是否真正建立？'
  if(failed)imageLayer(gallery()[0])
  let k=[title,desc,sub,fact].join('|')
  if(k!==captionKey){
