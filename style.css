@@ -28,3 +28,53 @@ main[data-place="24"] #copy{width:100%;text-align:center;left:0;bottom:14vh}main
 main[data-place="7"] .pin{cursor:grab}main[data-place="7"] .pin:active{cursor:grabbing}
 main[data-place="1"] #marks .metric{color:#143147;text-shadow:0 1px 18px #f2faff}
 @media(max-width:860px){main[data-place="18"] #copy{width:57vw}main[data-place="10"] .pin em{font-size:10px}}
+/* Manuscript edition */
+:root{--dw:0px}
+main{width:calc(100% - var(--dw));--pad:min(4.25vw,5%)}
+main.moving #copy{opacity:1;transform:none}
+main.moving #copy button{pointer-events:auto}
+main.moving #choices{opacity:0}
+#copy{width:min(54%,795px);bottom:6.8vh}
+#copy h1{font-size:clamp(29px,2.85vw,64px);margin:.95vh 0 1.15vh}
+#copy.intro h1{font-size:clamp(35px,4.45vw,104px)}
+#copy p{font-size:clamp(15px,1.16vw,23px);line-height:1.67}
+#hud{gap:1.4vw}#hint{font-size:12px}
+#facts{position:absolute;left:var(--pad);top:17.5%;color:#f7fcff;pointer-events:none;text-shadow:0 2px 20px #071c30aa;max-width:50%}
+#facts:not(:empty){animation:rise .42s both}
+.area{font:400 clamp(60px,6.5vw,135px)/1 Arial;letter-spacing:-.048em;font-variant-numeric:tabular-nums}
+.area small{font:400 .34em 'Microsoft YaHei';letter-spacing:.05em}
+#facts p{font-size:clamp(13px,1.1vw,24px);line-height:1.75;letter-spacing:.05em;max-width:24em;margin:1vh 0}
+main:is([data-place="1"],[data-place="5"],[data-place="32"]) #shade{background:linear-gradient(95deg,#021325c4,transparent 54%),linear-gradient(#00142677,transparent 27%,transparent 56%,#041526e8)}
+#marks .metric small{font-size:clamp(15px,1.22vw,26px)!important;letter-spacing:.15em!important}
+main[data-place="11"] #marks .metric{background:linear-gradient(90deg,#031d31ee,#071e32ae);border-left:4px solid #36e6ff;padding:.65vw 1.5vw 1vw;text-shadow:none;font-size:clamp(45px,5vw,100px);color:white}
+main[data-place="11"] #marks .metric:after{display:none}
+main[data-place="11"] #choices{bottom:16%}
+main[data-place="11"] #choices button{font-size:clamp(14px,1.3vw,23px)}
+#drawer{position:fixed;right:0;top:0;height:100%;width:var(--dw);z-index:6;background:linear-gradient(145deg,#102538,#06121d);box-shadow:-10px 0 36px #07142520}
+#drawerBody{padding:4vh clamp(18px,2vw,42px);height:100%;overflow:auto;scrollbar-width:thin;opacity:0;visibility:hidden}
+.unfold #drawerBody{opacity:1;visibility:visible;transition:opacity .2s}
+#grip{position:absolute;top:44%;right:100%;width:30px;height:84px;background:#09203685;backdrop-filter:blur(16px);border-radius:15px 0 0 15px;border:1px solid #ffffff40;border-right:none;touch-action:none;cursor:ew-resize;font:28px Arial}
+#grip:hover{background:#103c54dc}#grip span{animation:float 4s infinite}.unfold #grip span{transform:rotate(180deg)}
+.drawerTop,.dnav{display:flex;align-items:center;justify-content:space-between;color:var(--ice);font-size:13px;letter-spacing:.15em}
+.drawerTop button,.dnav button{font:24px Arial;color:#fff;padding:3px 7px}
+#drawer h2{font-weight:500;line-height:1.5;font-size:clamp(20px,1.75vw,36px);margin:3vh 0}
+.heroImage{width:100%;cursor:zoom-in;background:#031320}
+#realShot{display:block;width:100%;height:min(44vh,calc(var(--dw)*.85));object-fit:contain}
+#credit{color:#d0dfe8;font-size:14px;line-height:1.7}
+#thumbs{display:flex;gap:10px;margin-top:2vh}#thumbs button{flex:1;min-width:0;opacity:.53;overflow:hidden}#thumbs img{width:100%;height:8vh;object-fit:cover}#thumbs .sel{opacity:1;outline:1px solid var(--ice);outline-offset:3px}
+body:has(.unfold) #hint{display:none}
+body:has(.unfold) #home small{display:none}
+body:has(.unfold) nav{gap:1.35vw}
+body:has(.unfold) #copy:not(.intro){width:66%}
+body:has(.unfold) #copy h1{font-size:clamp(24px,2.5vw,60px)}
+body:has(.unfold) #facts{max-width:45%}
+body:has(.unfold) .area{font-size:4vw}
+body:has(.unfold) #copy p{font-size:15px}
+body:has(.unfold) #marks span.metric{font-size:3vw}
+.summary{margin:0;min-width:31vw;background:#05192899;backdrop-filter:blur(15px);padding:1vh 2vw;border-left:2px solid var(--ice)}
+.summary div{display:flex;align-items:center;gap:1.5vw;padding:1.6vh 0;border-bottom:1px solid #ffffff38}
+.summary div:last-child{border:0}.summary dt{min-width:2.3em;font-size:clamp(20px,1.68vw,40px);color:var(--ice)}.summary dd{margin:0;font-size:clamp(14px,1.06vw,21px);line-height:1.65}
+main[data-place="32"] #facts{top:21%;max-width:55%}
+main[data-place="24"] #copy{width:100%}
+@media(max-width:900px){main{width:100%}#drawer{background:#081d2dfc}#grip{width:23px}#copy{width:65%;bottom:5vh}#copy h1{font-size:23px}#copy.intro h1{font-size:7vw}#copy p{font-size:13px}#facts{max-width:74%;top:13%}.area{font-size:46px}#facts p{font-size:12px}#copy.intro{width:89%}#marks span.metric{font-size:29px!important}#marks .metric small{font-size:12px!important}main[data-place="32"] #facts{max-width:87%}.summary dd{font-size:12px}.summary div{padding:1vh 0}}
+

@@ -38,7 +38,7 @@ function surface(nx,ny,fn){
  g.computeVertexNormals();return g
 }
 function tag(s,x,y,z){
- if(s==='板块分离'||s.includes('RFID')||s.includes('上层展厅')||s==='展厅入口'||s.includes('退台')||s.includes('点云')||s.includes('放线')||s==='科学公园'||/^0[1-5]/.test(s))return
+ if(s==='板块分离'||s.includes('RFID')||s.includes('上层展厅')||s==='展厅入口'||s.includes('退台')||s.includes('点云')||s.includes('放线')||/^0[1-5]/.test(s))return
  let el=document.createElement('span')
  if(s.includes('12.83')||s.includes('38 m')||s.includes('2,200')||s.includes('↑')||s.includes('95,888')){
  el.className='metric';el.innerHTML=s.includes('12.83')?'12.83<small>万㎡ · 总建筑面积约</small>':s.includes('38 m')?'38 m<small>无柱中庭</small>':s.includes('2,200')?'2,200 t<small>钢桁架 · 约重</small>':s.includes('95,888')?'95,888<small>块不锈钢面板</small>':s.replace('↑  ','').split(' /')[0]+' m<small>整体提升 · 共 33 m</small>'
@@ -92,7 +92,7 @@ function city(g){
  paving(g,420,'#dbd8d0');box(g,0x688660,0,-1.25,0,2600,2,2600)
  let blocks=[],trees=[],trunks=[],roads=[]
  for(let i=0;i<290;i++){
- let x=rand()*1500-750,z=rand()*1430-715;if((Math.abs(x)<220&&Math.abs(z)<210)||x< -160&&z<200)continue
+ let x=rand()*1500-750,z=rand()*1430-715;if(Math.hypot(x,z)<345||x< -160&&z<200||Math.abs(x-143)<46||Math.abs(z-124)<44)continue
  let h=12+rand()**2*110;blocks.push([x,h/2,z,18+rand()*28,h,17+rand()*21,rand()>.4?0xbac8d1:0x899eae])
  }
  let win=texture(64,128,c=>{c.fillStyle='#cbd6dd';c.fillRect(0,0,64,128);c.fillStyle='#70859b';for(let j=0;j<24;j++)for(let i=0;i<6;i++)c.fillRect(11*i,5.35*j,9,3)})
@@ -103,8 +103,8 @@ function city(g){
  for(let j=-70;j<70;j++)for(let k of [-7,0,7])roads.push([j*10,.09,z+k,5,.02,.22,0xe9e5cf])
  for(let j=0;j<70;j++)roads.push([rand()*800-400,.8,z+(rand()-.5)*19,4,1.5,2,[0x37455b,0xffffff,0xae6652][j%3]])
  }
- roads.push([143,.04,0,22,.07,1400,0x535e66],[0,11,-152,1450,2,10,0xbabcc0])
- for(let i=-18;i<=18;i++)roads.push([i*31,5,-152,3,11,6,0xaab1b6])
+ roads.push([143,.04,0,22,.07,1400,0x535e66])
+ 
  batch(g,cube,roads)
  for(let i=0;i<4;i++){
  let a=orb(g,0x829e54,-46,.1+i*.54,76,69-i*4,1,17-i*2);a.rotation.y=-.14
@@ -120,18 +120,18 @@ function city(g){
  shadow(g,17,.13,-7,310,194,.94);shadow(g,-136,.16,-47,114,87)
 }
 function outline(h,inset=0){
- let t=h/57,b=sin(pi*t),s=(1+b*.10-Math.max(0,t-.79)**2*4.4)*(1-inset),x=t*28
+ let t=h/57,b=sin(pi*t),s=(1+b*.10-Math.max(0,t-.79)**2*5.5)*(1-inset),x=t*34
  let p=[[-29-29*t,0],[-42-14*t,-21],[-92+x,-30],[-96+x,-48],[-61+x,-61],[8,-65],[62,-56],[88,-29],[91,7],[77,44],[32,61],[-36+x,64],[-85+x,53],[-94+x,35],[-74+x,23],[-40-15*t,18]]
  return new T.CatmullRomCurve3(p.map(([a,z])=>V(a*s,h,z*s)),true,'catmullrom',.48)
 }
 function outside(g){
- city(g)
+ city(g);campus(g)
  let skin=group(g),glass=mat(0x203e55,{metalness:.67,roughness:.15,side:T.DoubleSide}),white=mat(0xf3f6fa,{side:T.DoubleSide}),facades=[]
  let rings=[[0,.055],[7,.049],[8,.018],[12,.018],[12.2,.05],[15,.046],[15.4,.004],[20,0],[20.45,.041],[23.5,.04],[24,0],[29,0],[29.3,.032],[33,.032],[33.4,0],[39,.002],[39.4,.031],[43,.026],[43.3,0],[48,.001],[53,.016],[56,.053],[57,.122],[57,.999]]
  for(let j=1;j<rings.length;j++){
  let [h,a]=rings[j-1],[k,b]=rings[j],isGlass=[1,5,9,13,17].includes(j),map=panels(j===7||j===15)
- map.repeat.set(26,Math.max(.08,(k-h)/12))
- let material=isGlass?glass:mat(0xffffff,{map,metalness:.73,roughness:.255,side:T.DoubleSide})
+ map.repeat.set(29,Math.max(.08,(k-h)/12))
+ let material=isGlass?glass:mat(0xf8fcff,{map,metalness:.68,roughness:.28,side:T.DoubleSide})
  let rows=Array.from({length:7},(_,l)=>outline(mix(h,k,l/6),mix(a,b,l/6)))
  let m=mesh(skin,surface(480,6,(u,v)=>{let p=rows[Math.round(v*6)].getPoint(u);p.y+=sin(u*pi*4+.5)*sin(v*pi/2*(k-h)/57+h/57*pi)*1.8;return p.toArray()}),material)
  // Continuous horizontal bands share the same edge profile.
@@ -180,10 +180,9 @@ function outside(g){
  let grid=group(g)
  for(let k of [3,7,11,15,19]){let r=outline(2.45*k,-.005);line(grid,r.getPoints(120).map(p=>p.toArray()),0x2785ab,.16)}
  animate((i,t)=>{
- routes.visible=i===3||i===4;grid.visible=i===19
- paths.forEach(p=>p.reveal(t*1.6));facades.forEach(([m,c])=>m.material=i===19?white:c)
- if(i===1)tag('12.83',0,58,0);if(i===5)tag("95,888",-47,26,64);if(i===3)tag('城市道路 · 到达',93,6,64)
- if(i===4){tag('层叠退台',-76,37,37);tag('科学公园',-119,9,0)}
+ routes.visible=i===3||i===4||i===25;grid.visible=i===19
+ paths.forEach((p,j)=>{p.visible=j===2||j===1&&i===4;p.reveal(t*1.6)});facades.forEach(([m,c])=>m.material=i===19?white:c)
+  if(i===4)tag('广场与绿地',-116,5,64)
  let n=i===24?smooth((t-.08)*1.55):0
  hemi.intensity=1.85-n*1.59;sun.intensity=2.1-n*2;sun.color.set(0xfff1da).lerp(C(0xff8750),n)
  sky.material.color.set(0xffffff).lerp(C(0x375183),n);scene.fog.color.set(0xd5e3ee).lerp(C(0x182944),n);glass.emissive.set(0xffcf8b).multiplyScalar(n*.95)
@@ -272,10 +271,7 @@ function hall(g){
  let bench=box(shell,0xbba281,side*9,.39,z,5,.27,1.1)
  box(shell,graphite,side*9,.15,z,4,.29,.77);shadow(shell,side*9,.028,z,8,3)
  }
- for(let j=0;j<1;j++){
- let x=side*(10.75+j*.32),z=side*14
- box(shell,0x8396a8,x,18,z,0.052,17.8,22.1)
- }
+ 
  }
 
  box(roof,flat(0xfff9ef),0,42,0,55,.2,110)
@@ -293,13 +289,30 @@ function hall(g){
  const posts=group(g),hoists=[]
  for(let l of [-1,1])for(let j=-2;j<=2;j++){let x=l*26,z=j*21;box(posts,0x677f96,x,21,z,1,42,1);box(posts,0xe2943c,x,42,z,2,1.6,2);hoists.push(box(posts,0xffa344,x,20,z,.21,40,.21))}
  let balcony=group(shell)
- box(balcony,0x667483,12.25,9.18,7,21,.53,3.5)
+ box(balcony,0x667483,12.75,9.18,7,22,.53,3.5)
  box(balcony,glass,11.8,10,8.8,22,1.1,.06)
  box(balcony,0xeae8d8,11.8,10.57,8.8,22,.07,.1)
  for(let j=1;j<=22;j+=2)box(balcony,0x76838e,j,10,8.8,.042,1.08,.042)
- let gauge=group(g);box(gauge,flat(cyan),-7,19,-9,.09,38,.09)
- for(let j=0;j<=38;j++)box(gauge,flat(cyan),-7,j,-9,j%5===0||j===38?1.8:.52,.07,.07)
- const routes=group(g),flow=[line(routes,[[0,.16,24],[0,.16,7],[-8,.16,0],[-23,.16,-10]],cyan,.15),line(routes,[[0,.16,24],[0,.16,7],[12,.16,-12],[19,.5,-13],[19,10,6]],gold,.15),line(routes,[[0,1.7,8],[-11,16,-14]],gold,.06),line(routes,[[0,1.7,8],[11,20,-32]],cyan,.06)]
+ let gauge=group(g)
+ let neon=flat(0x36e6ff,{depthTest:false,depthWrite:false,transparent:true})
+ box(gauge,neon,-7,19,-9,.205,38,.205).renderOrder=35
+ box(gauge,flat(0x17cfff,{depthTest:false,transparent:true,depthWrite:false,opacity:.25}),-7,19,-9,.63,38,.63).renderOrder=34
+ for(let j=0;j<=38;j++)box(gauge,neon,-7,j,-9,j%5===0||j===38?2.1:.72,.116,.116).renderOrder=35
+ const routes=group(g),flow=[
+ line(routes,[[0,.13,23],[0,.13,7],[-6,.13,1],[-15,.13,-6],[-24,.13,-12]],cyan,.145),
+ line(routes,[[0,.13,23],[0,.13,7],[6,.13,-3],[15,.13,-13.8],[19,.13,-13.7]],gold,.145),
+ line(routes,[[19,.4,-13],[19,4.9,-3.5],[19,9.4,6]],gold,.14),
+ line(routes,[[19,9.54,6],[18,9.54,7],[10,9.54,7],[3,9.54,7]],gold,.14),
+ line(routes,[[0,1.68,6],[-11,16,-14]],gold,.044),line(routes,[[0,1.68,6],[11,22,-32]],cyan,.044)]
+ let lamps=group(g)
+ for(let k of [-1,1]){
+ for(let j=0;j<7;j++)box(lamps,light,k*23.67,3.8,-46+j*14,.17,.18,3.5)
+ let fillet=mesh(lamps,surface(104,28,(u,v)=>{
+ let a=v*pi/2,x=25-3.5+1.6*sin(u*10+2)
+ return [k*(x-4+4*cos(a)),34+4*sin(a),110*(u-.5)]
+ }),silver)
+ let cove=mesh(lamps,surface(96,18,(u,v)=>[k*(25+1.6*sin(u*10)-1.3*(1-v)**2),4.85+1.65*v,110*(u-.5)]),silver)
+ }
  animate((i,t)=>{
  let lift=i===15?smooth((t-.06)/.76):i===14?1-smooth((t-.16)/.47):1
  rig.position.y=5+33*lift
@@ -308,9 +321,13 @@ function hall(g){
  let engineering=(i===14&&t>.14)||(i===15)
  shell.visible=roof.visible=!engineering;posts.visible=engineering;crowd.visible=!engineering
  hoists.forEach(m=>{m.scale.y=42-rig.position.y;m.position.y=42-m.scale.y/2})
- gauge.visible=i===11;routes.visible=i===12
- if(i===11)tag('38 m',-13,Math.min(29,5+t*34),-10)
- if(i===12){flow.forEach((m,k)=>m.reveal(t*2.1-k*.26));tag('展厅入口',-19,3,-10);tag('上层展厅',17,12,4)}
+ lamps.visible=!engineering;gauge.visible=i===11;routes.visible=i===12||i===11&&role>=0&&role<2
+ if(i===11){
+ tag('38 m',-14,Math.min(28,13+t*21),-12)
+ if(role>=0)tag(roles[role][0],...[[16,6,-5],[1,17,-26],[9,3,-12],[13,18,-23]][role])
+ if(routes.visible)flow.forEach((m,k)=>{m.visible=role===0?k<4:k>=4;m.reveal(1)})
+ }
+ if(i===12){flow.forEach((m,k)=>(m.visible=true,m.reveal(t*2.7-[0,.25,.9,1.15,1.37,1.54][k])));tag('展厅入口',-19,3,-10);tag('上层展厅',17,12,4)}
  if(engineering){if(i===15)tag('↑  '+(lift*33).toFixed(1)+' / 33 m',-21,rig.position.y+3,19);tag('约 2,200 t',23,rig.position.y+2,25)}
  })
 }
@@ -398,8 +415,8 @@ function facade(g){
  }})
  
  if(scanner.visible){
- let u=i===16?(t-.8)*5:t
- let a=V(-3,-2.65,6),b=V(...pt(8*sin(u*48),-5+10*u));ray.position.copy(a).lerp(b,.5);ray.scale.z=a.distanceTo(b);ray.lookAt(b)
+ let u=i===16?0:t
+ let a=V(-3,-2.65,6),b=i===16?V(...pt(0,0)):V(...pt(8*sin(u*48),-5+10*u));ray.position.copy(a).lerp(b,.5);ray.scale.z=a.distanceTo(b);ray.lookAt(b)
  cloud.geometry.setDrawRange(0,Math.floor(points.length/3*u));tag(u>.82?'点云与模型比对':'放线与扫描',-3,-1.8,6)}
  })
 }
@@ -463,7 +480,7 @@ const paths=[
 [[4,3.4,14],[10,1.7,-6],[19,1.75,-13],[19,6,-4],[19,10.65,6],[9,11,7],[4,11,7],[[0,7,-9],[23,4,-10],[18,8,2],[3,13,18],[-1,13,27],[0,18,52]],79],
 [[3,16,-12],[0,7,19],[38,21,77],[[0,18,52],[0,38,6],[0,12,0]],68],
 [[38,21,77],[18,16,80],[0,3,37],[[0,12,0],[0,26,0],[0,24,-5]],72],
-[[-7,3,16],[3,2,15],[0,0,1]],[[8,3,17],[2,0,18],[0,0,2]],
+[[-7,3,16],[3,2,15],[0,0,1]],[[3,2,15],[2,0,18],[[0,0,1],[0,0,2]]],
 [[6,5,24],[-9,8,22],[0,0,0]],
 [[-149,166,129],[-241,76,32],[0,22,0]],
 [[0,1.67,24],[2,1.67,9],[0,4,-5],68],
@@ -478,7 +495,7 @@ function render(i,t){
  if(i===9&&t>.70)key='hall'
  if(!groups[key]){
  root=groups[key]=group(scene);updates=draws[key]=[]
- ;({outside,facade,hall,floorplan,exhibit,theory})[key](root)
+ ;({outside,facade,hall,floorplan,exhibit,theory,portals})[key](root)
  if(key==='outside')root.traverse(m=>{if(m.isMesh&&!m.material.transparent&&!m.material.isMeshBasicMaterial){m.castShadow=true;m.receiveShadow=true}})
  }
  for(let k in groups)groups[k].visible=k===key
@@ -502,19 +519,35 @@ function render(i,t){
  look.set(0,12+22*smooth(t/.83),12)
  }
  
+ if(i===13){
+ let first=t<.46
+ if(first){
+ let v=smooth(t/.46)
+ pos.set(4+15*v,3.4-1.6*v,14-26*v);look.set(18,4+7*v,-8+15*v)
+ }else{
+ let v=smooth((t-.46)/.54)
+ pos.set(16-11*v,11,7);look.set(-2,14+4*v,25+27*v)
+ }
+ }
  if([9,11,12,20,23].includes(i))pos.y+=sin(t*70)*.035
- let w=innerWidth,h=innerHeight
- world.style.filter=i===9?'brightness('+(1+1.8*Math.exp(-(((t-.70)*33)**2)))+')':'none' 
+ let w=stageW(),h=innerHeight
+ world.style.filter=i===13?'brightness('+(1-.99*Math.exp(-(((t-.46)*21)**2)))+')':i===9?'brightness('+(1+1.8*Math.exp(-(((t-.70)*33)**2)))+')':'none' 
  camera.position.copy(pos);camera.up.set(0,1,0)
  camera.aspect=w/h;camera.fov=Math.min(110,fov+Math.max(0,1.5-w/h)*30)
  camera.lookAt(look);camera.rotateOnWorldAxis(V(0,1,0),dx);camera.rotateX(dy)
  let side=0; adjustView(i,t,key)
- camera.setViewOffset(w,h,side?side*.55:0,h*(i===7?.066:i===11?.015:i===14||i===15?.025:.064),w,h);camera.updateProjectionMatrix()
- if([5,6,8,16,17,20,21].includes(i)&&gl.extensions.has("EXT_color_buffer_float"))focusPass(i,pos.distanceTo(look))
+ camera.setViewOffset(w,h,i===1&&w>920?-w*.105:0,h*(i===7?.066:i===11?.015:i===14||i===15?.025:.064),w,h);camera.updateProjectionMatrix()
+ if([5,6,8,16,17].includes(i)&&gl.extensions.has("EXT_color_buffer_float"))focusPass(i,pos.distanceTo(look))
  else gl.render(scene,camera)
- for(let [el,p] of labels){p.project(camera);el.style.cssText='left:'+((1+p.x)*50)+'%;top:'+((1-p.y)*50)+'%;'+(Math.abs(p.z)>1?'display:none':'')}
+ for(let [el,p] of labels){
+ p.project(camera)
+ let x=(p.x+1)*w/2,y=(1-p.y)*h/2
+ let wide=el.offsetWidth/2+10
+ x=Math.max(wide,Math.min(w-wide,x));y=Math.max(h*.115+el.offsetHeight,Math.min(h*.7,y))
+ el.style.cssText='left:'+x+'px;top:'+y+'px;'+(Math.abs(p.z)>1||Math.abs(p.x)>1.17?'display:none':'')
+ }
 }
-function resize(){if(gl){gl.setPixelRatio(Math.min(devicePixelRatio,1800/innerWidth));gl.setSize(innerWidth,innerHeight,false)}}
+function resize(){if(gl){gl.setPixelRatio(Math.min(devicePixelRatio,1800/innerWidth));gl.setSize(stageW(),innerHeight,false)}}
 
 
 
