@@ -180,9 +180,11 @@ function outside(g){
  let grid=group(g)
  for(let k of [3,7,11,15,19]){let r=outline(2.45*k,-.005);line(grid,r.getPoints(120).map(p=>p.toArray()),0x2785ab,.16)}
  animate((i,t)=>{
- routes.visible=i===3||i===4||i===25;grid.visible=i===19
- paths.forEach((p,j)=>{p.visible=j===2||j===1&&i===4;p.reveal(t*1.6)});facades.forEach(([m,c])=>m.material=i===19?white:c)
-  if(i===4)tag('广场与绿地',-116,5,64)
+ routes.visible=i===3||i===4||i===25;grid.visible=i===19&&t<.91
+ paths.forEach((p,j)=>{p.visible=j===2||j===1&&i===4;p.reveal(t*1.6)});facades.forEach(([m,c])=>m.material=i===19&&t<.81?white:c)
+  if(i===19){tag("连续曲面",-56,35,43);tag("U 形开口",-47,10,-5)};if(i===4)tag('公园侧   /   开放 · 连接 · 停留',-105,12,-35)
+ if(i===3)tag('城市侧   /   辨识 · 到达 · 地标',38,42,30)
+ if(i===25)tag('行走 · 仰望 · 绕行',-60,39,-23)
  let n=i===24?smooth((t-.08)*1.55):0
  hemi.intensity=1.85-n*1.59;sun.intensity=2.1-n*2;sun.color.set(0xfff1da).lerp(C(0xff8750),n)
  sky.material.color.set(0xffffff).lerp(C(0x375183),n);scene.fog.color.set(0xd5e3ee).lerp(C(0x182944),n);glass.emissive.set(0xffcf8b).multiplyScalar(n*.95)
@@ -193,7 +195,7 @@ function people(g,n,w,d,offset=0){
  const bodies=[],limbs=[],heads=[],walkers=[]
  for(let k=0;k<n;k++){
  let x=(rand()-.5)*w,z=(rand()-.5)*d+offset,s=.82+rand()*.25
- if(Math.abs(x)<2)x+=3.5
+ if(Math.abs(x)<2)x+=3.5;if(n===32&&x>0&&x<20&&z>-27&&z<18)x=-x*.81
  const tone=[0xe0a679,0xab7452,0xf8c698][k%3],top=[0x325878,0xb55730,0xe0d7b8,0x264841,0x262735,0xe8edf5,0xbca383][k%7]
  let a=group(g,x,0,z);a.scale.setScalar(s);a.rotation.y=rand()*6
  orb(a,tone,0,1.57,0,.11,.14,.113);orb(a,0x262324,0,1.64,-.025,.12,.107,.12)
@@ -243,7 +245,9 @@ function hall(g){
  let x=side*(19+2*l)
  pick(beam(shell,0x526270,[x,0,-13],[x,9,6],1.9,.59),"stairs")
  for(let b of [-1,1])beam(shell,light,[x+b*.9,.92,-13],[x+b*.9,9.92,6],.1)
- for(let j=0;j<38;j++)mullions.push([x,j*.24,-13+j*.5,1.7,.19,.54,0x778390])
+ for(let j=0;j<38;j++)mullions.push([x,.452+j*9/38,-13.22+j*.5,1.7,.02,.055,0xe6c887])
+ for(let b of [-1,1])beam(shell,glass,[x+b*.9,.58,-13],[x+b*.9,9.58,6],.055,.78)
+ for(let j=0;j<38;j++)mullions.push([x,.32+j*9/38,-13+j*.5,1.7,.244,.5,0x748393])
  }
  }
  for(let side of [-1,1]){
@@ -293,17 +297,33 @@ function hall(g){
  box(balcony,glass,11.8,10,8.8,22,1.1,.06)
  box(balcony,0xeae8d8,11.8,10.57,8.8,22,.07,.1)
  for(let j=1;j<=22;j+=2)box(balcony,0x76838e,j,10,8.8,.042,1.08,.042)
+ const portal=group(shell)
+ box(portal,flat(0xffffff,{map:photo(33)}),23.89,2,-24,.04,4,6)
+ for(let z of [-27,-21])box(portal,flat(cyan),23.84,2,z,.09,4,.12)
+ box(portal,flat(cyan),23.84,4,-24,.09,.11,6)
+ const above=group(shell),accents=group(shell)
+ line(above,[[4,10,12],[0,1.68,26]],cyan,.035)
+ line(above,[[4,10,12],[-10,17,37]],gold,.035)
+ for(let z of [3,25])beam(accents,flat(cyan),[11,14,z],[26,14,z],.15)
+ beam(accents,flat(cyan),[11,14,3],[11,14,25],.15)
+ beam(accents,flat(cyan),[-11,14,21],[-11,14,43],.15)
+ for(let n=0;n<10;n++){
+ let patch=mesh(shell,new T.PlaneGeometry(3,28),flat(0xfff5d6,{transparent:true,opacity:.17,depthWrite:false}),-14+n*3,.013,31)
+ patch.rotation.x=-pi/2;patch.rotation.z=.42
+ }
  let gauge=group(g)
- let neon=flat(0x36e6ff,{depthTest:false,depthWrite:false,transparent:true})
- box(gauge,neon,-7,19,-9,.205,38,.205).renderOrder=35
+ let neon=flat(0x45edff,{depthTest:false,depthWrite:false,transparent:true})
+ box(gauge,neon,-7,19,-9,.28,38,.28).renderOrder=35
  box(gauge,flat(0x17cfff,{depthTest:false,transparent:true,depthWrite:false,opacity:.25}),-7,19,-9,.63,38,.63).renderOrder=34
  for(let j=0;j<=38;j++)box(gauge,neon,-7,j,-9,j%5===0||j===38?2.1:.72,.116,.116).renderOrder=35
  const routes=group(g),flow=[
  line(routes,[[0,.13,23],[0,.13,7],[-6,.13,1],[-15,.13,-6],[-24,.13,-12]],cyan,.145),
  line(routes,[[0,.13,23],[0,.13,7],[6,.13,-3],[15,.13,-13.8],[19,.13,-13.7]],gold,.145),
- line(routes,[[19,.4,-13],[19,4.9,-3.5],[19,9.4,6]],gold,.14),
+ line(routes,[[19,.63,-13],[19,5.13,-3.5],[19,9.63,6]],gold,.14),
  line(routes,[[19,9.54,6],[18,9.54,7],[10,9.54,7],[3,9.54,7]],gold,.14),
  line(routes,[[0,1.68,6],[-11,16,-14]],gold,.044),line(routes,[[0,1.68,6],[11,22,-32]],cyan,.044)]
+ const returning=line(g,[[-24,.14,-12],[-14,.14,-11],[0,.14,2],[0,.14,8]],0xffffff,.17)
+ let dot=orb(g,flat(0xffffff),0,0,0,.35)
  let lamps=group(g)
  for(let k of [-1,1]){
  for(let j=0;j<7;j++)box(lamps,light,k*23.67,3.8,-46+j*14,.17,.18,3.5)
@@ -321,13 +341,24 @@ function hall(g){
  let engineering=(i===14&&t>.14)||(i===15)
  shell.visible=roof.visible=!engineering;posts.visible=engineering;crowd.visible=!engineering
  hoists.forEach(m=>{m.scale.y=42-rig.position.y;m.position.y=42-m.scale.y/2})
- lamps.visible=!engineering;gauge.visible=i===11;routes.visible=i===12||i===11&&role>=0&&role<2
- if(i===11){
- tag('38 m',-14,Math.min(28,13+t*21),-12)
- if(role>=0)tag(roles[role][0],...[[16,6,-5],[1,17,-26],[9,3,-12],[13,18,-23]][role])
- if(routes.visible)flow.forEach((m,k)=>{m.visible=role===0?k<4:k>=4;m.reveal(1)})
+ lamps.visible=!engineering;gauge.visible=shot===15
+ portal.visible=shot===24||shot===25;above.visible=shot===19;accents.visible=role===3
+ returning.visible=dot.visible=i===12
+ routes.visible=i===12||role===0||role===1
+ if(shot===19)tag('首层 · 公共核心',0,2,26)
+ if(shot===15)tag('38 m',-13,Math.min(27,13+t*21),-12)
+ if(step===16){
+ const locs=[[15,5,-7],[0,17,-26],[-9,3,-10],[-11,22,-10]]
+ for(let j=0;j<=phase;j++)tag(roles[j][0],...locs[j])
  }
- if(i===12){flow.forEach((m,k)=>(m.visible=true,m.reveal(t*2.7-[0,.25,.9,1.15,1.37,1.54][k])));tag('展厅入口',-19,3,-10);tag('上层展厅',17,12,4)}
+ if(role>=0){
+ flow.forEach((m,k)=>{m.visible=role===0?k<4:k>=4;m.reveal(local*2)})
+ }
+ if(i===12){
+ let f=clamp(t*3-2);returning.reveal(f);dot.visible=f>0;dot.position.copy(returning.geometry.parameters.path.getPoint(f))
+ flow.forEach((m,k)=>{m.visible=k<4;m.reveal(t*3-[0,.25,.9,1.15][k])})
+ tag('展厅方向',-19,3,-10);tag('连廊',15,11,5)
+ }
  if(engineering){if(i===15)tag('↑  '+(lift*33).toFixed(1)+' / 33 m',-21,rig.position.y+3,19);tag('约 2,200 t',23,rig.position.y+2,25)}
  })
 }
@@ -350,6 +381,8 @@ function floorplan(g){
  vol.children.forEach((m,j)=>{m.material=m.material.clone();regions3.push(m);pick(m,'z'+[1,2,1,0][j])})
  animate((i,t)=>{
  envelope.material.opacity=.82*(1-smooth(t*1.28));envelope.visible=t<.8;ghost.children.forEach(m=>m.material.opacity=.91-.8*smooth(t))
+ if(t===1&&zone<0){tag('中央中庭',10,5,2);tag('展厅与服务',12,9,-17);tag('影院与剧场',41,9,1);tag('科学公园',-30,7,2)}
+ if(zone>=0)tag(regions[zone][0],...[[10,5,2],[12,9,-17],[41,9,1],[-31,7,2]][zone])
  vol.scale.y=.49+.48*sin(pi*t);arrow.reveal(3*t-1)
  regions3.forEach((m,j)=>{m.material.opacity=(m.userData.act==='z'+zone?.78:.33)*smooth(t*3);m.scale.y=(j===3?4:8)*(m.userData.act==='z'+zone?1.7:1)})
  })
@@ -402,15 +435,15 @@ function facade(g){
  clip.position.set(0,0,2.33+split*2.45)
  tiles.forEach(([m,e,x,y])=>{
  m.visible=i!==7
- let chosen=(x===tileX&&y===tileY),shift=i===8?pull*(Math.abs(x)<=1&&Math.abs(y)<=1?1.1-.18*Math.abs(x)-.12*Math.abs(y):0):i===16?split*(Math.abs(x)<=1&&Math.abs(y)<=1?2.45-.44*Math.abs(x)-.3*Math.abs(y):0):chosen?pull*2.72:0
+ let chosen=(x===tileX&&y===tileY),shift=(i===6||i===8)?pull*(Math.abs(x)<=1&&Math.abs(y)<=1?1.1-.18*Math.abs(x)-.12*Math.abs(y):0):i===16?split*(Math.abs(x)<=1&&Math.abs(y)<=1?2.45-.44*Math.abs(x)-.3*Math.abs(y):0):chosen?pull*2.72:0
  m.position.set(.304*sin(.342*x),.273*sin(.3822*y),1).normalize().multiplyScalar(shift)
  if(chosen&&shift>1&&i===6)tag('SZ–'+String(427+x+13*y).padStart(4,'0')+'  ·  编号示意',x*1.8+m.position.x,y*.91-1.25+m.position.y,pt(x*1.8,y*.91)[2]+m.position.z)
- e.material.opacity=i===16?.8:i===17?.32:chosen&&i===6?.9:.19
+ e.material.opacity=i===16?.8:i===17?.32:i===6?smooth(t*2)*.87:.19
  m.material.wireframe=i===16&&t<.32
  m.material.emissive.set(i===16&&t>=.2&&t<.4?(Math.abs(x)+Math.abs(y)<4?0x9c3311:0x062857):0x000000)
  })
  samples.forEach((o,k)=>{o.visible=i===7;if(o.visible){
- o.rotation.y=spin[k][0];o.rotation.x=spin[k][1];o.position.z=k===sample?2.3:0
+ tag(["平板","单曲板","双曲板"][k],(k-1)*5,-4.1,0);o.rotation.y=spin[k][0];o.rotation.x=spin[k][1];o.position.z=k===sample?2.3:0
  o.material.emissive.set(sample===k?0x15374b:0x000000)
  }})
  
@@ -489,13 +522,23 @@ const paths=[
 [[0,1.7,-18],[0,1.7,19],[0,1.7,61],[0,4,94],70],
 [[-46,2,0],[-160,32,15],[-242,135,202],[[-67,3,0],[-20,23,0],[0,18,0]]]
 ]
+sceneKeys.push('outside','outside','outside','outside')
+paths[1]=[[-245,182,301],[-155,135,281],[-85,107,264],[0,22,0],54]
+paths[25]=[[-85,107,264],[-161,68,214],[-200,44,145],[0,22,0],54]
+paths[26]=[[-200,44,145],[-211,32,60],[[0,22,0],[-55,16,12]],54]
+paths[27]=[[-211,32,60],[-180,131,46],[[-55,16,12],[-15,20,0]],54]
+paths[2]=[[-180,131,46],[-56,158,262],[104,162,260],[0,15,0],60]
+paths[28]=[[104,162,260],[243,197,154],[55,14,0],60]
+paths[3]=[[243,197,154],[179,103,213],[39,49,222],[[55,14,0],[56,16,23],[0,20,0]],60]
+paths[4]=[[39,49,222],[-132,60,186],[-235,56,30],[[0,20,0],[-27,20,0]],57]
+paths[12]=[[0,1.68,21],[4,5.9,14],[[0,19,-9],[3,3,-9]],80]
 function render(i,t){
  if(!gl)return
  let key=sceneKeys[i]
  if(i===9&&t>.70)key='hall'
  if(!groups[key]){
  root=groups[key]=group(scene);updates=draws[key]=[]
- ;({outside,facade,hall,floorplan,exhibit,theory,portals})[key](root)
+ ;({outside,facade,hall,floorplan,exhibit,theory})[key](root)
  if(key==='outside')root.traverse(m=>{if(m.isMesh&&!m.material.transparent&&!m.material.isMeshBasicMaterial){m.castShadow=true;m.receiveShadow=true}})
  }
  for(let k in groups)groups[k].visible=k===key
@@ -519,19 +562,24 @@ function render(i,t){
  look.set(0,12+22*smooth(t/.83),12)
  }
  
- if(i===13){
- let first=t<.46
- if(first){
- let v=smooth(t/.46)
- pos.set(4+15*v,3.4-1.6*v,14-26*v);look.set(18,4+7*v,-8+15*v)
- }else{
- let v=smooth((t-.46)/.54)
- pos.set(16-11*v,11,7);look.set(-2,14+4*v,25+27*v)
+ if(shot===14)look.set(0,6,-26)
+ if(shot===15||shot===16){
+ pos.set(0,1.68,21)
+ look=shot===15?V(0,6+13*s,-26+17*s):new T.CatmullRomCurve3([[0,19,-9],[7,4,-7],[1,17,-26],[-6,3,-24],[0,19,-9]].map(a=>V(...a))).getPoint(clamp(t*1.14))
  }
+ if(shot===18){
+ let a=smooth(t/.51),b=smooth((t-.51)/.49)
+ pos=new T.CatmullRomCurve3([[4,5.9,14],[9,1.7,1],[14,1.7,-14],[18,1.7,-16],[19,2,-13]].map(v=>V(...v))).getPoint(a)
+ pos.y+=9.12*b;pos.z+=19.7*b
+ let angle=.26*a+2.88*smooth((t-.20)/.31)+.52*smooth((t-.8)/.2)
+ look=pos.clone().add(V(sin(angle)*14,2.3+4.4*sin(pi*b),-cos(angle)*14));fov=80
  }
+ if(shot===19){pos.set(19-15*s,11.12,6.7+.3*s);look.set(12-12*s,13.4+4.6*s,19+33*s);fov=80-10*s}
+ if(shot===24){pos=at([[0,1.68,20],[5,1.68,0],[11,1.68,-19],[14,1.68,-24]]);look=at([[6,4,-31],[13,3,-34],[24,2,-24]])}
+ if(shot===25){pos.set(14+9*s,1.68,-24);look.set(24,2,-24)}
  if([9,11,12,20,23].includes(i))pos.y+=sin(t*70)*.035
  let w=stageW(),h=innerHeight
- world.style.filter=i===13?'brightness('+(1-.99*Math.exp(-(((t-.46)*21)**2)))+')':i===9?'brightness('+(1+1.8*Math.exp(-(((t-.70)*33)**2)))+')':'none' 
+ world.style.filter=i===9?'brightness('+(1+1.8*Math.exp(-(((t-.70)*33)**2)))+')':'none' 
  camera.position.copy(pos);camera.up.set(0,1,0)
  camera.aspect=w/h;camera.fov=Math.min(110,fov+Math.max(0,1.5-w/h)*30)
  camera.lookAt(look);camera.rotateOnWorldAxis(V(0,1,0),dx);camera.rotateX(dy)

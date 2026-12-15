@@ -29,42 +29,19 @@ function campus(g){
  let glow=group(g)
  let green=line(glow,[[-139,.48,6],[-116,.5,23],[-109,1,58],[-91,2,74],[-55,3,81],[5,1,80]],0x8cf2c6,1.15)
  let network=group(g),arcs=[]
- for(let [x,y,z] of [[-80,28,-41],[-70,24,42],[13,49,49],[32,51,-44]])arcs.push(line(network,[[-48,27,0],[-30,71,z*.7],[x,y,z]],cyan,.55))
+ for(let [x,y,z] of [[-80,28,-41],[-70,24,42],[13,49,49],[32,51,-44],[-140,3,0],[65,30,0]])arcs.push(line(network,[[-48,27,0],[-30,71,z*.7],[x,y,z]],cyan,.55))
  animate((i,t)=>{
- ring.visible=i===28||i===3;trip.visible=ring.visible;glow.visible=i===26||i===4;network.visible=i===27
+ ring.visible=i===28||i===3;trip.visible=i===3;glow.visible=i===26||i===4;network.visible=i===27
  if(ring.visible){
  tag('光明站  ·  6 号线及支线',143,34,-45)
  tag('光明大道',144,1,89)
  if(i===28){tag('科学公园',-125,2,8);tag('C 口',100,17,-30)}
  if(i===3)tag('光辉大道',-17,1,122)
- track.reveal(i===28?0:t*2.9);trail.reveal(i===28?0:(t-.31)*1.48)
+ track.reveal(i===28?0:t*2.9);trail.reveal(i===28?0:(t-.31)*.85)
  }
  if(glow.visible)green.reveal(t*1.4)
- if(i===26){tag('景观坡道',-97,8,59);tag('公共广场',-85,2,-6)}
- if(i===27){arcs.forEach((a,k)=>a.reveal(t*2-k*.18));tag('展陈',-40,52,39);tag('公共核心',-64,35,0);tag('影院',-48,50,-46)}
+ if(i===26){tag('坡道 · 退台',-97,8,59);tag('广场 · 公共活动',-85,2,-6)}
+ if(i===27){arcs.forEach((a,k)=>a.reveal(t*2-k*.18));if(t>.08)tag('科技展示 · 科学传播',-44,51,48);if(t>.27)tag('公众教育 · 城市展示',16,65,-54);if(t>.45)tag('公共活动 · 景观连接',-109,14,-10)}
  if(i===2){tag('城市 · 地标辨识',114,21,-10);tag('公园 · 开放包容',-106,5,30)}
  })
-}
-function portals(g){
- paving(g,66,'#596071')
- let trim=mat(0xb9c8d5,{metalness:.7,roughness:.24})
- box(g,0x0b1628,0,9,-14,46,4,1)
- for(let x of [-18,0,18])box(g,0x11233a,x,3.5,-13,x?8:4,7.5,1)
- for(let k of [-1,1]){
- let x=k*8,tone=k<0?0x53d4fa:0xffc06d
- let url=photo(k<0?33:23)
- box(g,flat(0xffffff,{map:url}),x,3.52,-15,12,7,.16)
- for(let j of [-1,1]){
- box(g,trim,x+j*6,3.6,-12,.49,7.5,5.9)
- box(g,flat(tone),x+j*5.84,3.6,-9,.15,7.5,.18)
- }
- box(g,flat(tone),x,7.33,-9,12.1,.16,.16)
- box(g,trim,x,7.68,-12,12.7,.51,6)
- let p=line(g,[[0,.05,8],[x*.65,.05,1],[x,.05,-10]],tone,.065)
- animate((i,t)=>p.reveal(i===29?t*1.4:1))
- put(g,new T.PointLight(tone,78,14),x,2,-8)
- }
- for(let j=0;j<24;j++)box(g,trim,0,9,-13+j,44,.28,.24)
- people(g,8,24,6,-4)
- animate(()=>{hemi.intensity=.68;sun.intensity=.4})
 }
