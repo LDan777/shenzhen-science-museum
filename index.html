@@ -1,0 +1,9 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>打开边界，建立关系 · 深圳科学技术馆 | 空间漫游</title><link rel="stylesheet" href="style.css"></head>
+<body><main><canvas id="world"></canvas><div id="photo"></div><canvas id="veil"></canvas><div id="shade"></div>
+<div id="marks"></div><div id="pins"></div>
+<header><button id="home" title="回到航拍视角"><svg width="58" height="46" viewBox="0 0 62 48" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M3 29C1 13 22 5 41 5S68 18 47 23L4 32M4 26Q24 14 56 14M3 29Q24 20 57 18M4 36Q53 29 57 23M7 41Q51 34 55 29M13 45Q45 40 51 36"/></svg><div>深圳科学技术馆<small>SHENZHEN SCIENCE &amp; TECHNOLOGY MUSEUM</small></div></button>
+<nav><button id="map" title="首层平面图" data-i="map">平面图</button><button id="library" data-i="book" title="资料库">资料库</button><button id="menu" data-i="menu" title="空间目录">空间目录</button><button data-i="full" id="full" title="全屏 F"></button></nav></header>
+<div id="copy"></div><div id="choices"></div>
+<div id="hud"><button id="back" title="返回上一个位置" data-i="back"></button><button id="hint" title="操作指南" data-i="hand">拖动环视　·　点击光点探索</button><button id="reset" title="视角复位"><span>N</span><svg viewBox="0 0 60 60" width="56" height="56"><circle cx="30" cy="30" r="28" fill="none" stroke="white" stroke-opacity=".5"/><circle cx="30" cy="30" r="24" fill="none" stroke="white" stroke-width="2" stroke-dasharray="1 5.28"/><path d="M30 10 24 35 30 31 36 35Z" fill="white"/><path d="M30 50 24 35 30 31 36 35Z" fill="#92bad1"/></svg></button></div>
+<dialog><div class="bar"><strong></strong><button data-i="close" id="close" title="关闭"></button></div><section></section></dialog></main>
+<script src="three.min.js"></script><script src="maps.js"></script><script src="source.js"></script><script src="story.js"></script><script src="model.js"></script><script src="route.js"></script><script src="app.js"></script></body></html>
