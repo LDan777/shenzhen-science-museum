@@ -167,3 +167,11 @@ main[data-stop="13"] #copy small:before{display:none}
 main[data-stop="13"] #copy{width:24%}
 main[data-stop="13"] #copy p{font-size:clamp(14px,1.08vw,22px)}
 @media(max-width:960px){main[data-stop="13"] #copy{width:63%}main:not([data-stop="30"]) #copy small{font-size:12px}main[data-stop="13"] #copy{background:#041727bf;padding:8px}}
+
+main[data-stop="30"] #copy h1,main[data-stop="30"] #copy p{animation:none;transition:opacity .32s}
+main[data-stop="30"] #copy.preclose h1,main[data-stop="30"] #copy.preclose p{opacity:0}
+main[data-stop="13"] #copy small{width:100%;letter-spacing:0}
+main[data-stop="13"] #copy small span{white-space:nowrap}
+main[data-stop="21"] #copy{width:60%}
+main[data-stop="21"] #copy h1{font-size:clamp(26px,2.75vw,58px)}
+#copy h1{text-wrap:balance}

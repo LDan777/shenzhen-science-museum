@@ -27,7 +27,7 @@ function syncDrawer(){
  let n=deck[photoNo],key=[step,n,substep].join(':')
  if(key===lastGroup)return
  lastGroup=key
- id('drawerTitle').textContent=step===22?mind[substep][0]:tour[step][2]
+ id('drawerTitle').textContent=tour[step][2]
  id('realShot').src=img(n);id('realShot').alt=photos[n]
  id('credit').textContent=photos[n]+'　/　'+captions(n)
  id('count').textContent=pad(photoNo+1)+'   /   '+pad(deck.length)
