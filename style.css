@@ -185,3 +185,7 @@ main[data-stop="21"] #copy h1{font-size:clamp(26px,2.75vw,58px)}
 main[data-stop="30"] #copy{bottom:5.5vh}
 main[data-stop="30"] #shade{background:linear-gradient(#00142699,transparent 23%,transparent 46%,#02101d8c 65%,#021320f5)}
 @media(max-width:900px){.roles,body:has(.unfold) .roles{flex-direction:column;align-items:start;gap:.5em;font-size:13px}.roles b{display:inline-block;width:4em;text-align:left}}
+
+main:is([data-stop="2"],[data-stop="3"],[data-stop="4"],[data-stop="5"],[data-stop="6"],[data-stop="7"],[data-stop="8"],[data-stop="23"]) #shade{background:linear-gradient(180deg,#05193684,transparent 17%,transparent 62%,#02162bd6),linear-gradient(24deg,#03172a77,transparent 34%)}
+main[data-stop="1"] #shade{background:radial-gradient(ellipse 34% 42% at 0% 13%,#021938c4,transparent),linear-gradient(180deg,#05193685,transparent 17%,transparent 60%,#02162bd4),linear-gradient(24deg,#03172a77,transparent 36%)}
+main[data-stop="1"] #facts p{text-shadow:0 1px 5px #011220,0 1px 10px #001732}
