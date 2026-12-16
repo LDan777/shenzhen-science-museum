@@ -102,7 +102,7 @@ function city(g){
  }
  });terrain.repeat.set(10,10)
  box(g,mat(0xe3e3d3,{map:terrain}),0,-1.25,0,2600,2,2600)
- 
+
  let blocks=[],trees=[],trunks=[],roads=[]
  for(let i=0;i<340;i++){
  let x=rand()*1500-750,z=rand()*1430-715;if(Math.hypot(x,z)<345||x< -160&&z<200||Math.abs(x-143)<46||Math.abs(z-124)<44)continue
@@ -110,14 +110,14 @@ function city(g){
  }
  let win=texture(64,128,c=>{c.fillStyle='#cbd6dd';c.fillRect(0,0,64,128);c.fillStyle='#70859b';for(let j=0;j<24;j++)for(let i=0;i<6;i++)c.fillRect(11*i,5.35*j,9,3)})
  batch(g,cube,blocks,mat(0xffffff,{map:win}))
- 
+
  for(let z of [-139,124]){
  roads.push([0,.045,z,1600,.07,25,0x535e66])
  for(let j=-70;j<70;j++)for(let k of [-7,0,7])roads.push([j*10,.09,z+k,5,.02,.22,0xe9e5cf])
  for(let j=0;j<70;j++)roads.push([rand()*800-400,.8,z+(rand()-.5)*19,4,1.5,2,[0x37455b,0xffffff,0xae6652][j%3]])
  }
  roads.push([143,.04,0,22,.07,1400,0x535e66])
- 
+
  batch(g,cube,roads)
  for(let i=0;i<2300;i++){
  let x=rand()*850-510,z=rand()*770-385
@@ -249,6 +249,38 @@ function metalTiles(interior=false){
  })
  return atlas
 }
+// Function names follow the project brief. Indicative cuts follow the construction team's floor grouping.
+const floorLift=[0,60,105,139]
+const programs=[
+ ['#85e1a8','1F　影院与交流','科普影院、创新实践、科技交流<br>业务管理用房'],
+ ['#ffc975','2F　公共中庭','中庭与展览区相连'],
+ ['#aca6ff','3–5F　展教空间','展厅、科学表演舞台、自然教室'],
+ ['#57d8ff','6F　观测与科研','球幕影院、天文观测台<br>科学家工作站']
+]
+const districts=['科技展示区','科技交流区','科普影院区','创新实践区','公众服务区','业务管理区','室外科普区']
+function programLabels(t,w,h){
+ const narrow=w/h<1.4
+ const list=document.createElement('div')
+ list.className='districts'
+ list.style.opacity=smooth(t*3)
+ list.innerHTML='<b>七大功能分区</b>'+districts.map((name,j)=>'<div><i>0'+(j+1)+'</i>'+name+'</div>').join('')+'<small>深圳市建筑工务署 · 项目简介</small>'
+ marks.append(list)
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
+ svg.setAttribute('width',w);svg.setAttribute('height',h)
+ marks.append(svg)
+ programs.forEach(([color,title,detail],j)=>{
+ const from=V(-58,[10,20,40,54][j]+floorLift[j]*smooth((t-.09)/.8),43).project(camera)
+ const x=w*(1+from.x)/2,y=h*(1-from.y)/2
+ const end=w*(narrow?.655:.698),level=h*[.655,.49,.335,.19][j]
+ const opacity=smooth((t-.32-(3-j)*.115)/.19)
+ const label=document.createElement('div')
+ label.className='program-label'
+ label.style.cssText='--ink:'+color+';top:'+level+'px;opacity:'+opacity+';left:'+(end+10)+'px;width:'+(w-end-33)+'px'
+ label.innerHTML='<b>'+title+'</b><small>'+detail+'</small>'
+ marks.append(label)
+ svg.insertAdjacentHTML('beforeend','<g opacity="'+opacity+'"><path d="M'+x+' '+y+' L'+mix(x,end,.48)+' '+level+' H'+end+'" fill="none" stroke="'+color+'" stroke-width="1.4"/><circle cx="'+x+'" cy="'+y+'" r="4" fill="'+color+'" stroke="#102538" stroke-width="1.5"/></g>')
+ })
+}
 function outside(g){
  city(g);campus(g)
  const skin=group(g),white=mat(0xc6d3de,{side:T.DoubleSide}),facades=[]
@@ -268,9 +300,13 @@ function outside(g){
  p.y+=sin(pi*y/57)*(1.9*sin(4*pi*u+.8)+.76*cos(8*pi*u-.44))
  return p
  }
- const addSkin=(geo,material)=>{let m=mesh(skin,geo,material);facades.push([pick(m,'skin'),material]);return m}
+ const blocks=Array.from({length:4},()=>group(skin))
+ let band=blocks[0]
+ const addSkin=(geo,material)=>{let m=mesh(band,geo,material);facades.push([pick(m,'skin'),material]);return m}
  const N=448
  for(let k=0;k<6;k++){
+ band=blocks[[0,1,2,2,2,3][k]]
+ const ribStart=ribs.length
  let Y=levels[k],H=levels[k+1]-Y
  let profile=k===5?[[0,0],[.3,-1],[.55,-1.8],[.75,-2.5],[.9,-3],[1,0]]:[[0,0],[.09,-.06],[.23,-.11],[.41,-.10],[.58,.12],[.72,.77],[.83,2.35],[.91,4.4],[.96,5.55],[.99,5.65],[1,5.55],[1,0]]
  const pts=[],col=[],uv=[],indices=[],windows=[]
@@ -312,15 +348,15 @@ function outside(g){
  let U=mix(u0,u1,u),p=locate(Y+H,U,(3.52+v*1.35)*sin(u*pi)**.25)
  return [p.x,p.y+.08,p.z]
  })
- mesh(skin,ledge,mat(0x465b30,{side:T.DoubleSide}))
+ mesh(band,ledge,mat(0x465b30,{side:T.DoubleSide}))
  const rail=surface(100,1,(u,v)=>{
  let U=mix(u0,u1,u),p=locate(Y+H,U,5*sin(u*pi)**.25)
  return [p.x,p.y+v*.69,p.z]
  })
- mesh(skin,rail,mat(0x597482,{side:T.DoubleSide,transparent:true,opacity:.48,metalness:.58}))
- line(skin,Array.from({length:80},(_,i)=>{let u=i/79,p=locate(Y+H,mix(u0,u1,u),5*sin(u*pi)**.25);return [p.x,p.y+.71,p.z]}),0xc0b7a1,.047)
+ mesh(band,rail,mat(0x597482,{side:T.DoubleSide,transparent:true,opacity:.48,metalness:.58}))
+ line(band,Array.from({length:80},(_,i)=>{let u=i/79,p=locate(Y+H,mix(u0,u1,u),5*sin(u*pi)**.25);return [p.x,p.y+.71,p.z]}),0xc0b7a1,.047)
  }
- let seam=new T.Line(new T.BufferGeometry().setFromPoints(pts),new T.LineBasicMaterial({color:0x717079,transparent:true,opacity:.46}));skin.add(seam)
+ let seam=new T.Line(new T.BufferGeometry().setFromPoints(pts),new T.LineBasicMaterial({color:0x717079,transparent:true,opacity:.46}));band.add(seam)
  }
  // Dense blue panel transitions around the ends of each ribbon of glass.
  if(k<5){
@@ -344,10 +380,10 @@ function outside(g){
  m.setAttribute('position',new T.Float32BufferAttribute(verts,3));m.setAttribute('color',new T.Float32BufferAttribute(cols,3));m.computeVertexNormals()
  addSkin(m,mat(0xffffff,{vertexColors:true,metalness:.55,roughness:.32,side:T.DoubleSide}))
  }
+ if(ribs.length>ribStart)batch(band,cube,ribs.slice(ribStart))
  }
- batch(skin,cube,ribs)
  const cap=surface(448,28,(u,v)=>{let p=locate(57,u);return [mix(p.x,12,v),57+1.1*sin(v*pi/2),p.z*(1-v)]})
- addSkin(cap,mat(0xb0b4bc,{map:atlas,roughness:.49,metalness:.55,side:T.DoubleSide}))
+ const crownPanel=addSkin(cap,mat(0xb0b4bc,{map:atlas,roughness:.49,metalness:.55,side:T.DoubleSide}))
 
  for(let side of [-1,1]){
  for(let j=0;j<4;j++){
@@ -378,15 +414,53 @@ function outside(g){
  }
  let routes=group(g),paths=[line(routes,[[144,.4,101],[144,.4,68],[126,.4,35],[100,.4,14]],gold,.55),line(routes,[[-186,.5,12],[-126,.5,1],[-70,.5,0],[-33,.5,0]],cyan,.19)]
  let rim=outline(43.4,-.005);paths.push(line(routes,rim.getPoints(130).map(p=>[p.x,p.y+1,p.z]),cyan,.23))
- let skylight=group(skin,18,58.14,0)
+ let skylight=group(band,18,58.14,0)
  box(skylight,glass,0,0,0,16,.65,61)
  for(let l of [-1,1]){box(skylight,0x5c6570,l*13,-.146,0,2.8,.33,57);for(let j=-14;j<=14;j++)box(skylight,0xd2d3d4,l*13,.07,j*2,2.91,.06,.14)}
  for(let i=-10;i<=10;i++)box(skylight,0x95a5ad,0,.28,i*3,16,.61,.27)
+
+ // Illustrative massing only. The seven zones are not seven floors.
+ const cuts=blocks.map(b=>group(b))
+ for(let j=0;j<4;j++){
+ const color=programs[j][0],y=[11.7,21.4,49.2,57][j]
+ const edge=Array.from({length:N},(_,n)=>locate(y,n/N))
+ if(j<3){
+ const triangles=T.ShapeUtils.triangulateShape(edge.map(p=>new T.Vector2(p.x,p.z)),[])
+ const geo=new T.BufferGeometry().setFromPoints(edge)
+ geo.setIndex(triangles.flat());geo.computeVertexNormals()
+ mesh(cuts[j],geo,mat(color,{side:T.DoubleSide,roughness:.62}))
+ mesh(cuts[j+1],geo,mat(0x284256,{side:T.DoubleSide}))
+ }
+ const pts=edge.filter((p,k)=>k%4===0).map(p=>p.toArray())
+ line(cuts[j],[...pts,pts[0]],flat(color),.42)
+
+ }
+ const crownPaint=crownPanel.material.clone()
+ crownPaint.color.set(programs[3][0]);crownPaint.metalness=.18
+ const context=group(g)
+ for(const child of [...g.children])if(child!==skin&&child!==context)context.add(child)
+ let wasSplit=false
+ animate((i,t)=>{
+ const split=i===27
+ if(wasSplit!==split){
+ context.visible=!split
+ gl.shadowMap.needsUpdate=true
+ wasSplit=split
+ }
+ if(split){
+ sky.userData.horizon.visible=sky.visible=false;scene.background=C(0x102538);scene.fog.density=0
+ }
+ let open=split?smooth((t-.09)/.8):0
+ blocks.forEach((obj,j)=>{
+ obj.position.y=floorLift[j]*open
+ cuts[j].visible=open>.01
+ })
+ })
  let grid=group(g)
  for(let k of [3,7,11,15,19]){let r=outline(2.45*k,-.005);line(grid,r.getPoints(120).map(p=>p.toArray()),0x2785ab,.16)}
  animate((i,t)=>{
  routes.visible=i===3||i===4||i===25;grid.visible=i===19&&t<.91
- paths.forEach((p,j)=>{p.visible=j===2&&i!==4||j===1&&i===4;p.reveal(t*1.6)});facades.forEach(([m,c])=>m.material=i===19&&t<.81?white:c)
+ paths.forEach((p,j)=>{p.visible=j===2&&i!==4||j===1&&i===4;p.reveal(t*1.6)});facades.forEach(([m,c])=>m.material=i===27&&m===crownPanel?crownPaint:i===19&&t<.81?white:c)
   if(i===19){tag("连续曲面",-56,35,43);tag("U 形开口",-47,10,-5)};if(i===4)tag('入口广场',-113,3,4)
  if(i===3)tag('城市侧   /   辨识 · 到达 · 地标',38,42,30)
  if(i===25)tag('行走 · 仰望 · 绕行',-60,39,-23)
@@ -508,13 +582,13 @@ function hall(g){
  let bench=box(shell,0xbba281,side*9,.39,z,5,.27,1.1)
  box(shell,graphite,side*9,.15,z,4,.29,.77);shadow(shell,side*9,.028,z,8,3)
  }
- 
+
  }
 
  box(roof,flat(0xfffaf0),0,38.16,0,55,.2,112)
  for(let j=-17;j<=17;j++)box(roof,0xa09e94,0,38,j*3.2,17,.11,.065)
  for(let x=-3;x<=3;x++)box(roof,0x7a7a77,x*2.12,37.99,0,.068,.12,110)
- 
+
  for(let side of [-1,1]){
  box(roof,silver,side*17,38.8,0,17,1.5,110)
  for(let j=-5;j<=5;j++)box(roof,light,side*19,38,j*10,.33,.1,7)
@@ -712,7 +786,7 @@ function facade(g){
  tag(["平板","单曲板","双曲板"][k],(k-1)*5,-4.1,0);o.rotation.y=spin[k][0];o.rotation.x=spin[k][1];o.position.z=k===sample?2.3:0
  o.material.emissive.set(sample===k?0x15374b:0x000000)
  }})
- 
+
  if(scanner.visible){
  let u=i===16?0:t
  let a=V(-3,-2.65,6),b=i===16?V(...pt(0,0)):V(...pt(8*sin(u*48),-5+10*u));ray.position.copy(a).lerp(b,.5);ray.scale.z=a.distanceTo(b);ray.lookAt(b)
@@ -792,7 +866,7 @@ sceneKeys.push('outside','outside','outside','outside')
 paths[1]=[[-245,182,301],[-155,135,281],[-112,112,272],[0,22,0],54]
 paths[25]=[[-112,112,272],[-161,68,214],[-200,44,145],[0,22,0],54]
 paths[26]=[[-200,44,145],[-211,32,60],[[0,22,0],[-55,16,12]],54]
-paths[27]=[[-211,32,60],[-180,131,46],[[-55,16,12],[-15,20,0]],54]
+paths[27]=[[-485,185,115],[-888,291,137],[[-16,22,0],[0,101,0]],21]
 paths[2]=[[-180,131,46],[-56,158,262],[104,162,260],[0,15,0],60]
 paths[28]=[[104,162,260],[243,197,154],[55,14,0],60]
 paths[3]=[[243,197,154],[179,103,213],[39,49,222],[[55,14,0],[56,16,23],[0,20,0]],60]
@@ -828,7 +902,7 @@ function render(i,t){
  pos.set(23,21,91)
  look.set(0,12+22*smooth(t/.83),12)
  }
- 
+
  if(shot===14)look.set(0,6,-26)
  if(shot===15||shot===16){
  pos.set(0,1.68,21)
@@ -848,14 +922,16 @@ function render(i,t){
  if(i===4)fov=60-20*s
  if(i===5)fov=40+12*s
  let w=stageW(),h=innerHeight
+ if(i===27&&w/h<1.5)fov=21*Math.min(2.8,1.48/(w/h))-Math.max(0,1.5-w/h)*30
  world.style.filter=key==='outside'&&i!==9?'saturate(1.12) contrast(1.095) brightness(1.045)':key==='hall'?'saturate(1.13) contrast(1.07) brightness(1.055)':i===9?'brightness('+(1+.78*Math.exp(-(((t-.70)*33)**2)))+')':'none' 
  camera.position.copy(pos);camera.up.set(0,1,0)
  camera.aspect=w/h;camera.fov=Math.min(110,fov+Math.max(0,1.5-w/h)*30)
  camera.lookAt(look);camera.rotateOnWorldAxis(V(0,1,0),dx);camera.rotateX(dy)
  let side=0; adjustView(i,t,key)
- camera.setViewOffset(w,h,i===1&&w>920?-w*.125:0,h*(i===7?.066:i===11?.015:i===14||i===15?.025:.064),w,h);camera.updateProjectionMatrix()
+ camera.setViewOffset(w,h,i===1&&w>920?-w*.125:i===27?-w*.008:0,h*(i===7?.066:i===11?.015:i===14||i===15?.025:.064),w,h);camera.updateProjectionMatrix()
  if([5,6,8,16,17].includes(i)&&gl.extensions.has("EXT_color_buffer_float"))focusPass(i,pos.distanceTo(look))
  else gl.render(scene,camera)
+ if(i===27)programLabels(t,w,h)
  for(let [el,p] of labels){
  p.project(camera)
  let x=(p.x+1)*w/2,y=(1-p.y)*h/2

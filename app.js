@@ -34,7 +34,7 @@ function start(n,save=true){
  let c=id('veil');c.width=world.width;c.height=world.height;c.getContext('2d').drawImage(world,0,0)
  }
  previous={was,view:gl?camera.quaternion.clone():null,pos:gl?camera.position.clone():null,pic,zoom}
- let blend=!!job||route.indexOf(was)+1!==route.indexOf(n)||[10,12,13,15,21,22,23,25,27,28,30].includes(n)
+ let blend=!!job||route.indexOf(was)+1!==route.indexOf(n)||[4,5,10,12,13,15,21,22,23,25,27,28,30].includes(n)
  step=n;progress=0;zoom=1;dx=dy=offsetX=offsetY=photoNo=substep=0;drag=null
  job={len:failed?550:tour[n][1]*1000,begin:performance.now(),blend,was}
  refresh();dirty=true
@@ -61,7 +61,8 @@ function frame(p){
  const textPhase=(text,k)=>{sub=text[k][0]}
  shot=step;phase=0;local=p;zone=role=sample=lesson=-1;substep=0;pull=0
  if(!step){imageLayer(2);sub='深圳科学技术馆建筑设计 Case Study'}
- if(step===1){fact='<div class="area">12.83 <small>万㎡</small></div><p>总建筑面积约　 /　科技展示 · 科学传播 · 公众教育 · 城市展示</p>'}
+ if(step===1){fact='<div class="area">12.83 <small>万㎡</small></div><p>总建筑面积约　 /　科学传播 · 科技休闲 · 活动交流 · 创新培育 · 城市宣传</p>'}
+ if(step===4)sub='建设阶段 · 楼层拆解示意'
  if(step===6)sub='光明大道　 /　光辉大道　 ·　区位示意'
 
 
@@ -179,7 +180,7 @@ async function showWhenReady(button,photoId){
 }
 // Each stop uses the same screen anchor throughout the shot, including the final hold.
 const waypoints={
- 0:[.59,.52],1:[.71,.53],2:[.69,.63],3:[.58,.49],4:[.67,.60],
+ 0:[.59,.52],1:[.71,.53],2:[.69,.63],3:[.58,.49],4:[.81,.85],
  5:[.77,.59],6:[.67,.60],7:[.38,.59],8:[.66,.52],9:[.60,.57],
  10:[.59,.59],12:[.56,.59],13:[.84,.60],15:[.62,.58],16:[.74,.53],
  17:[.74,.61],19:[.58,.31],20:[.72,.59],21:[.69,.57],22:[.78,.53],
@@ -218,7 +219,7 @@ function popup(title,body){
 }
 function photoView(n){popup(photos[n],'<img onclick="this.classList.toggle(\'zoom\')" src="'+img(n)+'" alt="'+photos[n]+'"><p>'+captions(n)+'</p>')}
 function library(){
- const books=['Hadid, Z. (2004). Pritzker Architecture Prize Acceptance Speech.','Tzortzi, K. (2015). The museum and the city. City, Culture and Society, 6(4), 109–115.','Choi, Y. K. (1999). Environment and Planning B, 26(2), 241–250.','Peponis, J. et al. (2004). Environment and Planning B, 31(3), 453–473.','Wortmann, T. & Tunçer, B. (2017). Design Studies, 52, 173–197.','Schumacher, P. (2009). Parametricism. Architectural Design, 79(4), 14–23.','Mortensen, M. F. (2011). International Journal of Science Education, 33(4), 517–545.','Mohd Nawi, N. F. et al. (2016). Procedia – Social and Behavioral Sciences, 222, 235–243.']
+ const books=['楼层说明依据　深圳市建筑工务署文体和水务工程管理中心、中建二局华南分公司、重庆赛迪工程咨询有限公司，深圳科技馆（新馆）建筑工程 BIM 申报材料，第 4 页。拆解动画为课程自绘，展示建设阶段的主要用途，不作现行参观导览。','Hadid, Z. (2004). Pritzker Architecture Prize Acceptance Speech.','Tzortzi, K. (2015). The museum and the city. City, Culture and Society, 6(4), 109–115.','Choi, Y. K. (1999). Environment and Planning B, 26(2), 241–250.','Peponis, J. et al. (2004). Environment and Planning B, 31(3), 453–473.','Wortmann, T. & Tunçer, B. (2017). Design Studies, 52, 173–197.','Schumacher, P. (2009). Parametricism. Architectural Design, 79(4), 14–23.','Mortensen, M. F. (2011). International Journal of Science Education, 33(4), 517–545.','Mohd Nawi, N. F. et al. (2016). Procedia – Social and Behavioral Sciences, 222, 235–243.']
  popup('实景、图纸与文献','<div class="grid">'+photos.slice(1).map((x,j)=>'<figure onclick="photoView('+(j+1)+')"><img src="'+img(j+1)+'" alt="'+x+'"><figcaption>'+x+'</figcaption></figure>').join('')+'</div><h3>项目与作品</h3>'+references.concat(conceptRefs).map(([name,url])=>'<a href="'+url+'" target="_blank" rel="noopener">'+name+' ↗</a><br>').join('')+'<h3>参考文献</h3>'+books.map(x=>'<p>'+x+'</p>').join('')+'<p>模型、动线、分析色彩与点云为教学示意。施工照片记录建设现场，提升过程以三维动画演示。</p>')
 }
 function directory(){

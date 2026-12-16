@@ -1,5 +1,5 @@
 const photos=['','城市夜景','科学公园上空','扎哈·哈迪德','公园侧退台','双界面','退台细部','城市侧立面','金属幕墙','首层平面图','中央中庭','项目建设访谈','不锈钢电化学着色工艺改进研究','Parametricism','中庭悬挑展厅','互动展厅','科学装置','室内公共空间']
-const references=[['深圳市建筑工务署 · 项目建设访谈','https://szwb.sz.gov.cn/gkmlpt/content/12/12376/post_12376963.html?jump=true'],['Zaha Hadid Architects · 项目与图纸','https://www.theplan.it/award-2025-Culture/shenzhen-science-technology-museum-exploring-the-power-of-science-and-the-technology-zaha-hadid-architects'],['中国建筑 · 项目概况','https://english.cscec.com/CompanyNews/CorporateNews/202605/3943785.html']]
+const references=[['深圳市建筑工务署 · 五大功能与七大功能分区（项目简介）','https://szwb.sz.gov.cn/gwsztzl/zdlyxxgk/sport/content/post_11537680.html'],['深圳市建筑工务署 · 项目建设访谈','https://szwb.sz.gov.cn/gkmlpt/content/12/12376/post_12376963.html?jump=true'],['Zaha Hadid Architects · 项目与图纸','https://www.theplan.it/award-2025-Culture/shenzhen-science-technology-museum-exploring-the-power-of-science-and-the-technology-zaha-hadid-architects'],['中国建筑 · 项目概况','https://english.cscec.com/CompanyNews/CorporateNews/202605/3943785.html']]
 
 photos.push('公园侧 · 层叠界面','城市侧 · 步行尺度','中庭 · 吊挂空间','中庭 · 公共活动','中庭 · 仰望展厅','互动装置与展项','维特拉消防站 · 扎哈早期作品','盖达尔·阿利耶夫中心 · 连续曲面','施工现场 · 场地鸟瞰','项目建设团队','施工现场 · 构件作业','近人尺度与坡道','俯拍 · 光明站、连廊与馆体','城市界面与广场','公园侧坡道与退台','展厅 · 数字与通信','黄昏 · 光明科学城')
 references.push(['深圳机关党建 · 光明站 C、D 口及二层连廊','https://szjgdj.sz.gov.cn/home/ztzl/mxq/jmlb/content/post_1578470.html'],['深圳市建筑工务署 · 实景与建造','https://szwb.sz.gov.cn/gwsxwzx/ngzdt/content/post_12156293.html'],['南方+ · 场地俯拍','https://static.nfnews.com/content/202504/28/c11238836.html?enterColumnId=17'],['深圳科技馆新馆建设现场 · 新浪转载','https://k.sina.com.cn/article_1893278624_70d923a0020010kus.html'])
@@ -54,6 +54,7 @@ function mountDrawer(){
 
 
 function gallery(){
+ if(step===4)return [9,10,33,4]
  if(step===22)return [[3,24,25,13],[24,3,25],[25,24,31],[13,8,9]][substep]
  if(step>=24&&step<=26)return [33,15,16,21]
  if(step===10)return [8,7,6,12]

@@ -28,10 +28,8 @@ function campus(g){
  let trail=line(trip,[[115,.27,38],[112,.27,68],[92,.27,87],[61,.27,94],[21,.27,96],[-24,.27,97],[-71,.27,97],[-104,.27,71],[-119,.27,38],[-112,.27,2],[-50,.27,0]],cyan,.79)
  let glow=group(g)
  let green=line(glow,[[-139,.48,6],[-118,.45,13],[-119,.5,33],[-108,1,56],[-91,2,74],[-55,3,81],[5,1,80]],0x8cf2c6,.32)
- let network=group(g),arcs=[]
- for(let [x,y,z] of [[-80,28,-41],[-70,24,42],[13,49,49],[32,51,-44],[-140,3,0],[65,30,0]])arcs.push(line(network,[[-48,27,0],[-30,71,z*.7],[x,y,z]],cyan,.55))
  animate((i,t)=>{
- ring.visible=i===28||i===3;trip.visible=i===3;glow.visible=i===26||i===4;network.visible=i===27
+ ring.visible=i===28||i===3;trip.visible=i===3;glow.visible=i===26||i===4
  if(ring.visible){
  tag('光明站  ·  6 号线及支线',143,34,-45)
  tag('光明大道',144,1,89)
@@ -41,7 +39,6 @@ function campus(g){
  }
  if(glow.visible)green.reveal(t*1.4)
  if(i===26){tag('坡道 · 退台',-97,8,59);tag('广场 · 公共活动',-85,2,-6)}
- if(i===27){arcs.forEach((a,k)=>a.reveal(t*2-k*.18));if(t>.08)tag('科技展示 · 科学传播',-44,51,48);if(t>.27)tag('公众教育 · 城市展示',16,65,-54);if(t>.45)tag('公共活动 · 景观连接',-109,14,-10)}
  if(i===2){tag('城市 · 地标辨识',114,21,-10);tag('公园 · 开放包容',-106,5,30)}
  })
 }
