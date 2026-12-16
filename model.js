@@ -160,6 +160,18 @@ function city(g){
  line(g,Array.from({length:101},(_,k)=>pos(k/100,w+side*5.2,h-.26)),0xd6d4bd,.11)
  }
  }
+ // Curved planting beds step down towards the entrance plaza.
+ for(let j=0;j<7;j++){
+ const edge=(u,v,y)=>{
+ const a=.16+1.65*u, w=(j+v)*1.56*sin(pi*u)**.58
+ return [-97-(31+w)*sin(a),.13+y*sin(pi*u)**.56,24+(29+w)*cos(a)]
+ }
+ const h=.39+j*.28
+ mesh(g,surface(72,3,(u,v)=>edge(u,v,h)),mat([0x718433,0x8b9d37,0xb6ab32,0x819935,0xa3aa35,0x788634,0x576e28][j],{side:T.DoubleSide,roughness:.94}))
+ mesh(g,surface(72,1,(u,v)=>edge(u,0,h-v*.42)),mat(0xafa078,{side:T.DoubleSide}))
+ line(g,Array.from({length:65},(_,k)=>edge(k/64,0,h+.01)),0xcbbf9c,.055)
+ if(j===6)mesh(g,surface(72,1,(u,v)=>edge(u,1,h*(1-v))),mat(0x788347,{side:T.DoubleSide}))
+ }
  // West pavilion. Matched control points at podium and roof describe the returned facade.
  const west=group(g,-144,0,-38)
  const loop=pts=>new T.CatmullRomCurve3(pts.map(([x,z])=>V(x,0,z)),true,'catmullrom',.46)
@@ -203,7 +215,7 @@ function city(g){
  let p=plinth.getPoint((.675+u*.615)%1),k=(j+v)*sin(pi*u)**.55*(.68+.28*cos(pi*u*3))
  return [p.x*(1+k*.061),5.55-1.29*j-.32*v,p.z*(1+k*.107)]
  }
- mesh(west,surface(128,3,layer),mat(0xd5ea93,{map:grass,side:T.DoubleSide}))
+ mesh(west,surface(128,3,layer),mat(0xd5ea93,{side:T.DoubleSide,roughness:.94}))
  mesh(west,surface(128,1,(u,v)=>{let p=layer(u,1);p[1]-=v*1.43;return p}),mat(0x999274,{side:T.DoubleSide}))
  }
  const walkway=new T.CatmullRomCurve3([[-207,.18,7],[-185,.18,3],[-154,.18,-5],[-122,.18,-6],[-106,.18,-9],[-94,.18,-28],[-106,.18,-54],[-89,.18,-77]].map(p=>V(...p)))
@@ -297,7 +309,7 @@ function outside(g){
  for(let j=0;j<=N;j++){let u=j/N,p=locate(Y+H,u,4.6);pts.push(p)}
  for(let [u0,u1] of [[.026,.168],[.822,.973]]){
  const ledge=surface(100,4,(u,v)=>{
- let U=mix(u0,u1,u),p=locate(Y+H,U,(2+v*3.15)*sin(u*pi)**.25)
+ let U=mix(u0,u1,u),p=locate(Y+H,U,(3.52+v*1.35)*sin(u*pi)**.25)
  return [p.x,p.y+.08,p.z]
  })
  mesh(skin,ledge,mat(0x465b30,{side:T.DoubleSide}))
@@ -364,7 +376,7 @@ function outside(g){
  let road=outline(0,-.23-n*.016)
  line(g,road.getPoints(260).map(p=>[p.x,.052,p.z]),0x99a29e,.045)
  }
- let routes=group(g),paths=[line(routes,[[144,.4,101],[144,.4,68],[126,.4,35],[100,.4,14]],gold,.55),line(routes,[[-186,.5,12],[-126,.5,1],[-70,.5,0],[-33,.5,0]],cyan,.58)]
+ let routes=group(g),paths=[line(routes,[[144,.4,101],[144,.4,68],[126,.4,35],[100,.4,14]],gold,.55),line(routes,[[-186,.5,12],[-126,.5,1],[-70,.5,0],[-33,.5,0]],cyan,.19)]
  let rim=outline(43.4,-.005);paths.push(line(routes,rim.getPoints(130).map(p=>[p.x,p.y+1,p.z]),cyan,.23))
  let skylight=group(skin,18,58.14,0)
  box(skylight,glass,0,0,0,16,.65,61)
@@ -374,8 +386,8 @@ function outside(g){
  for(let k of [3,7,11,15,19]){let r=outline(2.45*k,-.005);line(grid,r.getPoints(120).map(p=>p.toArray()),0x2785ab,.16)}
  animate((i,t)=>{
  routes.visible=i===3||i===4||i===25;grid.visible=i===19&&t<.91
- paths.forEach((p,j)=>{p.visible=j===2||j===1&&i===4;p.reveal(t*1.6)});facades.forEach(([m,c])=>m.material=i===19&&t<.81?white:c)
-  if(i===19){tag("连续曲面",-56,35,43);tag("U 形开口",-47,10,-5)};if(i===4)tag('公园侧   /   开放 · 连接 · 停留',-105,12,-35)
+ paths.forEach((p,j)=>{p.visible=j===2&&i!==4||j===1&&i===4;p.reveal(t*1.6)});facades.forEach(([m,c])=>m.material=i===19&&t<.81?white:c)
+  if(i===19){tag("连续曲面",-56,35,43);tag("U 形开口",-47,10,-5)};if(i===4)tag('入口广场',-113,3,4)
  if(i===3)tag('城市侧   /   辨识 · 到达 · 地标',38,42,30)
  if(i===25)tag('行走 · 仰望 · 绕行',-60,39,-23)
  let n=i===24?smooth((t-.08)*1.55):0
@@ -784,7 +796,8 @@ paths[27]=[[-211,32,60],[-180,131,46],[[-55,16,12],[-15,20,0]],54]
 paths[2]=[[-180,131,46],[-56,158,262],[104,162,260],[0,15,0],60]
 paths[28]=[[104,162,260],[243,197,154],[55,14,0],60]
 paths[3]=[[243,197,154],[179,103,213],[39,49,222],[[55,14,0],[56,16,23],[0,20,0]],60]
-paths[4]=[[39,49,222],[-132,60,186],[-235,56,30],[[0,20,0],[-27,20,0]],57]
+paths[4]=[[39,49,222],[-113,66,169],[-179,76,20],[-145,69,-65],[-97,61,-71],[[0,20,0],[-30,20,0],[-53,18,0],[-75,18,2],[-90,16,7]],40]
+paths[5]=[[-97,61,-71],[-116,53,-8],[-107,38,67],[-63,19,91],[[-90,16,7],[-62,20,26],[-48,22,37],[-45,22,54]],40]
 paths[12]=[[0,1.68,21],[4,5.9,14],[[0,19,-9],[3,3,-9]],80]
 function render(i,t){
  if(!gl)return
@@ -832,6 +845,8 @@ function render(i,t){
  if(shot===24){pos=at([[0,1.68,20],[5,1.68,0],[11,1.68,-19],[14,1.68,-24]]);look=at([[6,4,-31],[13,3,-34],[24,2,-24]])}
  if(shot===25){pos.set(14+9*s,1.68,-24);look.set(24,2,-24)}
  if([9,11,12,20,23].includes(i))pos.y+=sin(t*70)*.035
+ if(i===4)fov=60-20*s
+ if(i===5)fov=40+12*s
  let w=stageW(),h=innerHeight
  world.style.filter=key==='outside'&&i!==9?'saturate(1.12) contrast(1.095) brightness(1.045)':key==='hall'?'saturate(1.13) contrast(1.07) brightness(1.055)':i===9?'brightness('+(1+.78*Math.exp(-(((t-.70)*33)**2)))+')':'none' 
  camera.position.copy(pos);camera.up.set(0,1,0)

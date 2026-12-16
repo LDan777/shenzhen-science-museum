@@ -139,6 +139,7 @@ function frame(p){
  if(step===0)copy.insertAdjacentHTML('beforeend','<div class="authors">许露丹<span>·</span>张岩</div>')
  if(step===30)copy.insertAdjacentHTML('beforeend','<div class="roles"><div><b>许露丹</b>收集资料、汇报展示制作</div><div><b>张岩</b>收集资料、汇报演讲</div></div>')
  }
+ id('paper').classList.toggle('show',step===22&&substep===3||step===23)
  const cue=step===30?sub:pathInfo(step)+(sub?'　 /　'+sub:'')
  const label=copy.querySelector('small span')
  if(label.textContent!==cue)label.textContent=cue
